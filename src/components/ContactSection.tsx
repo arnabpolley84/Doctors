@@ -48,9 +48,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language, onBook
               
               {/* Doctor Details */}
               <div className="flex items-start gap-3.5 pb-5 border-b border-slate-100/90">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50/80 text-blue-700 border border-blue-100/80 flex items-center justify-center font-bold text-sm shrink-0 backdrop-blur-xs shadow-2xs">
-                  <User className="w-5 h-5" />
-                </div>
+                {CLINIC_DATA.doctorImage ? (
+                  <img
+                    src={CLINIC_DATA.doctorImage}
+                    alt={language === 'bn' ? CLINIC_DATA.doctorNameBn : CLINIC_DATA.doctorNameEn}
+                    referrerPolicy="no-referrer"
+                    className="w-12 h-12 rounded-2xl object-cover border border-blue-200/80 shrink-0 shadow-2xs"
+                  />
+                ) : (
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50/80 text-blue-700 border border-blue-100/80 flex items-center justify-center font-bold text-sm shrink-0 backdrop-blur-xs shadow-2xs">
+                    <User className="w-5 h-5" />
+                  </div>
+                )}
                 <div className="space-y-0.5">
                   <div className="text-xs uppercase tracking-wider font-semibold text-slate-500">
                     {t.doctorLabel}

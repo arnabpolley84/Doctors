@@ -1,4 +1,5 @@
 import { ClinicConfig, DoctorReview, MedicalCareItem } from '../types';
+import doctorPhoto from '../assets/images/dr_mayukh_roy_portrait_1788139087114.jpg';
 
 export const CLINIC_DATA: ClinicConfig = {
   doctorNameEn: 'Dr. Mayukh Roy',
@@ -29,8 +30,8 @@ export const CLINIC_DATA: ClinicConfig = {
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Florence+Clinic+Garia+Station+Rd+Mauza+Tentulberia+Garia+Kolkata+West+Bengal+700084',
   googleReviewsUrl: null, // Configurable: e.g. direct Google Business review link
   
-  // Configurable images (Placeholders rendered elegantly when null)
-  doctorImage: null,
+  // Configurable images (Doctor photo configured)
+  doctorImage: doctorPhoto,
   logoImage: null,
   clinicImages: [
     {

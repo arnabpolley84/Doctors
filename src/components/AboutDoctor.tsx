@@ -50,10 +50,19 @@ export const AboutDoctor: React.FC<AboutDoctorProps> = ({ language, onBookClick 
               <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
               
               <div className="relative z-10 space-y-6">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300">
-                    <Stethoscope className="w-6 h-6" />
-                  </div>
+                <div className="flex items-center gap-3.5">
+                  {CLINIC_DATA.doctorImage ? (
+                    <img
+                      src={CLINIC_DATA.doctorImage}
+                      alt={language === 'bn' ? CLINIC_DATA.doctorNameBn : CLINIC_DATA.doctorNameEn}
+                      referrerPolicy="no-referrer"
+                      className="w-14 h-14 rounded-2xl object-cover border-2 border-blue-400/40 shadow-md"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300">
+                      <Stethoscope className="w-6 h-6" />
+                    </div>
+                  )}
                   <div>
                     <h2 className="text-xl font-bold tracking-tight">
                       {language === 'bn' ? CLINIC_DATA.doctorNameBn : CLINIC_DATA.doctorNameEn}

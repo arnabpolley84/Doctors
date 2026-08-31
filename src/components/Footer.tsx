@@ -34,9 +34,18 @@ export const Footer: React.FC<FooterProps> = ({ language, onBookClick }) => {
           {/* Column 1: Doctor & Clinic Identity */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-300 border border-blue-500/30 flex items-center justify-center font-bold text-lg backdrop-blur-xs shadow-2xs">
-                MR
-              </div>
+              {CLINIC_DATA.doctorImage ? (
+                <img
+                  src={CLINIC_DATA.doctorImage}
+                  alt={language === 'bn' ? CLINIC_DATA.doctorNameBn : CLINIC_DATA.doctorNameEn}
+                  referrerPolicy="no-referrer"
+                  className="w-10 h-10 rounded-2xl object-cover border border-blue-500/40 shadow-2xs"
+                />
+              ) : (
+                <div className="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-300 border border-blue-500/30 flex items-center justify-center font-bold text-lg backdrop-blur-xs shadow-2xs">
+                  MR
+                </div>
+              )}
               <div>
                 <h3 className="text-xl font-bold text-white tracking-tight">
                   {language === 'bn' ? CLINIC_DATA.doctorNameBn : CLINIC_DATA.doctorNameEn}

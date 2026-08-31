@@ -134,14 +134,32 @@ export const Hero: React.FC<HeroProps> = ({ language, onBookClick, onOpenImageHe
                     <span className="text-[11px] font-mono text-slate-400">Garia · Kolkata</span>
                   </div>
 
-                  {/* Center Doctor Icon/Placeholder Motif */}
-                  <div className="flex flex-col items-center justify-center my-auto py-6 text-center z-10">
+                  {/* Center Doctor Photo / Identity Motif */}
+                  <div className="flex flex-col items-center justify-center my-auto py-2 text-center z-10">
                     {CLINIC_DATA.doctorImage ? (
-                      <img
-                        src={CLINIC_DATA.doctorImage}
-                        alt="Dr. Mayukh Roy"
-                        className="w-48 h-48 rounded-2xl object-cover shadow-lg border-2 border-white/20"
-                      />
+                      <div className="flex flex-col items-center space-y-3">
+                        <div className="relative">
+                          <img
+                            src={CLINIC_DATA.doctorImage}
+                            alt={language === 'bn' ? CLINIC_DATA.doctorNameBn : CLINIC_DATA.doctorNameEn}
+                            referrerPolicy="no-referrer"
+                            className="w-48 h-48 sm:w-52 sm:h-52 rounded-3xl object-cover shadow-2xl border-2 border-white/30 backdrop-blur-xs"
+                          />
+                          <div className="absolute -bottom-2.5 right-2 px-3 py-1 rounded-full bg-blue-600 border border-white/40 text-white font-bold text-[11px] shadow-lg flex items-center gap-1">
+                            <ShieldCheck className="w-3 h-3 text-blue-200" />
+                            <span>{language === 'bn' ? 'যাচাইকৃত ফিজিশিয়ান' : 'Verified Physician'}</span>
+                          </div>
+                        </div>
+
+                        <div className="space-y-0.5 pt-1">
+                          <div className="text-lg sm:text-xl font-bold tracking-tight text-white">
+                            {language === 'bn' ? CLINIC_DATA.doctorNameBn : CLINIC_DATA.doctorNameEn}
+                          </div>
+                          <div className="text-xs text-blue-200 font-medium">
+                            {language === 'bn' ? CLINIC_DATA.titleBn : CLINIC_DATA.titleEn}
+                          </div>
+                        </div>
+                      </div>
                     ) : (
                       <div className="space-y-4 flex flex-col items-center">
                         <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-slate-800 to-slate-700 border-2 border-blue-400/40 flex items-center justify-center shadow-inner relative group">
