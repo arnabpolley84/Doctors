@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Mayukh Roy - Internal Medicine Physician",
+  "description": "Professional medical website for Dr. Mayukh Roy, Internal Medicine Physician at Florence Clinic, Garia, Kolkata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
